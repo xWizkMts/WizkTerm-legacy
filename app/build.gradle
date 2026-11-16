@@ -248,4 +248,7 @@ afterEvaluate {
     android.applicationVariants.all { variant ->
         variant.javaCompileProvider.get().dependsOn(downloadBootstraps)
     }
+
+    // NDK build nhúng bootstrap-aarch64.zip qua .incbin nên phải tải xong trước khi build native.
+    tasks.named("preBuild").configure { dependsOn(downloadBootstraps) }
 }
