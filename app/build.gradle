@@ -44,8 +44,8 @@ android {
         applicationId "com.wizkterm"
         minSdkVersion project.properties.minSdkVersion.toInteger()
         targetSdkVersion project.properties.targetSdkVersion.toInteger()
-        versionCode 1026
-        versionName "1.0.3"
+        versionCode 1027
+        versionName "1.0.4"
 
         if (appVersionName) versionName = appVersionName
         validateVersionName(versionName)
@@ -236,8 +236,8 @@ task downloadBootstraps() {
             // Bootstrap của WizkTerm, build lại với prefix /data/data/com.wizkterm/files/usr.
             // Dấu "+" trong tag release phải URL-encode thành "%2B".
             downloadBootstrap("aarch64",
-                "536eab547cbe39dc6c7a4a2dff20a32f379f578cb3059b012c2ac52d77912bcd",
-                "https://github.com/Wizk-Modz/wizk-packages/releases/download/bootstrap-2026.09.30-r1%2Bapt.android-7/bootstrap-aarch64.zip")
+                "2328d0af25663beae339ee84c914e1f96164f85a4dd2f83425ae99012a4d0ed5",
+                "https://github.com/Wizk-Modz/wizk-packages/releases/download/bootstrap-2026.11.16-r1%2Bapt.android-7/bootstrap-aarch64.zip")
         } else {
             throw new GradleException("Unsupported TERMUX_PACKAGE_VARIANT \"" + packageVariant + "\"")
         }
@@ -248,4 +248,7 @@ afterEvaluate {
     android.applicationVariants.all { variant ->
         variant.javaCompileProvider.get().dependsOn(downloadBootstraps)
     }
+
+    // NDK build nhúng bootstrap-aarch64.zip qua .incbin nên phải tải xong trước khi build native.
+    tasks.named("preBuild").configure { dependsOn(downloadBootstraps) }
 }
