@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="apt_check_title">Check APT environment</string>
+    <string name="apt_check_summary">Check the dpkg wrapper, package relocator and TermuxAm.</string>
+    <string name="apt_check_changes">These files are missing, differ from the APK, or have incorrect permissions. Repair replaces the listed files, including any custom edits.\n\n%1$s</string>
+    <string name="apt_repair">Repair</string>
+    <string name="apt_healthy">The WizkTerm package helpers are up to date.</string>
+    <string name="apt_repaired">WizkTerm package helpers restored and checked.</string>
+    <string name="apt_busy">APT or dpkg is busy. Wait for it to finish, then check again.</string>
+    <string name="apt_check_failed">Cannot verify the package environment. No files were changed. Check the file below before installing packages.\n\n%1$s</string>
+    <string name="apt_repair_failed">Repair could not finish. Check the environment again to see what still needs attention.\n\n%1$s</string>
+</resources>

@@ -59,6 +59,11 @@ func TestWizkTermBootstrap(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
+	for i, name := range []string{"libexec/wizkterm/relocate-debs", amPath, "bin/dpkg"} {
+		if len(result.File) <= i || result.File[i].Name != name {
+			t.Fatalf("expected repair entry %d to be %q", i, name)
+		}
+	}
 	for name, want := range map[string]string{
 		"bin/bash": shell,
 		"bin/am": "#!" + prefix + "/bin/sh\ncom.termux.termuxam.Am",

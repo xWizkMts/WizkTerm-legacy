@@ -404,6 +404,8 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
                             launchFailsafe = intent.getExtras().getBoolean(TERMUX_ACTIVITY.EXTRA_FAILSAFE_SESSION, false);
                         }
                         mTermuxTerminalSessionActivityClient.addNewSession(launchFailsafe, null);
+                        // Keep the shell available even if the package manager needs attention.
+                        if (!launchFailsafe) AptHealthCheck.check(this, false);
                     } catch (WindowManager.BadTokenException e) {
                         // Activity finished - ignore.
                     }

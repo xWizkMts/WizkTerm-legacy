@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="apt_check_title">Kiểm tra môi trường APT</string>
+    <string name="apt_check_summary">Kiểm tra tập lệnh dpkg, công cụ chuyển gói và TermuxAm.</string>
+    <string name="apt_check_changes">Các tệp dưới đây bị thiếu, khác bản trong APK hoặc sai quyền. Nếu chọn Sửa, bạn sẽ thay thế cả những chỉnh sửa riêng trong các tệp này.\n\n%1$s</string>
+    <string name="apt_repair">Sửa</string>
+    <string name="apt_healthy">Các công cụ hỗ trợ cài gói của WizkTerm đã đúng phiên bản.</string>
+    <string name="apt_repaired">Đã khôi phục và kiểm tra lại các công cụ hỗ trợ cài gói.</string>
+    <string name="apt_busy">APT hoặc dpkg đang bận. Hãy đợi tác vụ kết thúc rồi kiểm tra lại.</string>
+    <string name="apt_check_failed">Chưa thể xác nhận môi trường cài gói. Không có tệp nào bị thay đổi. Hãy kiểm tra tệp dưới đây trước khi cài gói.\n\n%1$s</string>
+    <string name="apt_repair_failed">Chưa thể sửa xong. Hãy kiểm tra lại môi trường để xem phần còn lỗi.\n\n%1$s</string>
+</resources>

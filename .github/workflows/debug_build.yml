@@ -27,6 +27,16 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
+      # Manual builds can target an unmerged branch where the main-only CI does not run.
+      - name: Test package relocation and bootstrap
+        if: github.event_name == 'workflow_dispatch'
+        working-directory: tools/termux-relocate
+        run: go test -v ./...
+
+      - name: Run unit tests
+        if: github.event_name == 'workflow_dispatch'
+        run: ./gradlew test
+
       - name: Build APKs
         shell: bash {0}
         env:

@@ -34,6 +34,27 @@ WizkTerm tạo lại công cụ [TermuxAm](https://github.com/termux/TermuxAm/tr
 với ID của ứng dụng để các lệnh như `termux-open` và `termux-setup-storage` gọi
 đúng ứng dụng. Không cài riêng tệp `am.apk`.
 
+## Kiểm tra môi trường APT
+
+WizkTerm kiểm tra ngầm khi mở phiên terminal thông thường đầu tiên. Phiên
+cứu hộ (Failsafe) bỏ qua bước này. Để kiểm tra lại trong lúc dùng app, mở
+**Settings → WizkTerm → Kiểm tra môi trường APT** (Check APT environment).
+
+Nếu tệp bị thiếu, khác nội dung trong APK hoặc sai quyền, app liệt kê các
+tệp cần thay. Chọn **Sửa** để lấy đúng những tệp đó từ APK hiện tại. Các
+chỉnh sửa riêng trong tệp được chọn sẽ bị thay thế. Chọn **Hủy** để giữ
+nguyên môi trường. Thao tác này chỉ hỗ trợ ba tệp dưới đây trong `$PREFIX`.
+
+- `bin/dpkg` là tập lệnh gọi trình quản lý gói thật.
+- `libexec/wizkterm/relocate-debs` chuyển đổi đường dẫn trong các gói.
+- `libexec/termux-am/am.apk` giúp lệnh Android dùng đúng ID ứng dụng.
+
+Nếu APT hoặc dpkg đang giữ khóa, đợi tác vụ kết thúc rồi kiểm tra lại.
+Không xóa tệp khóa. Nếu thiếu `bin/dpkg.distrib`, sai thông tin chuyển hướng
+hoặc có liên kết bất thường, app báo đường dẫn và dừng sửa. Phiên terminal
+vẫn mở. Không có bước cài lại `usr`, tải gói, đổi nguồn APT hoặc ghi lại
+cơ sở dữ liệu dpkg. Kết quả này chỉ phản ánh các tệp hỗ trợ của WizkTerm.
+
 ## Dành cho người build
 
 Dùng JDK 17, Android SDK và NDK theo `gradle.properties`, cùng Go 1.22 trở lên

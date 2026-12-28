@@ -74,6 +74,18 @@ func writeBootstrap(src *zip.Reader, out *zip.Writer, binary, amAPK []byte) erro
 		return err
 	}
 
+	// Keep these three files first. AptEnvironment reads just this part of
+	// the APK's existing asset, even when the full bootstrap is very large.
+	if err := write("libexec/wizkterm/relocate-debs", binary); err != nil {
+		return err
+	}
+	if err := write(amPath, amAPK); err != nil {
+		return err
+	}
+	if err := write("bin/dpkg", []byte(strings.ReplaceAll(wrapper, "@PREFIX@", prefix))); err != nil {
+		return err
+	}
+
 	sums := make(map[string]string)
 	type manifest struct {
 		name string
@@ -143,14 +155,5 @@ func writeBootstrap(src *zip.Reader, out *zip.Writer, binary, amAPK []byte) erro
 		file := prefix + "/" + name
 		fmt.Fprintf(&diversions, "%s\n%s.distrib\n:\n", file, file)
 	}
-	if err := write("var/lib/dpkg/diversions", []byte(diversions.String())); err != nil {
-		return err
-	}
-	if err := write("bin/dpkg", []byte(strings.ReplaceAll(wrapper, "@PREFIX@", prefix))); err != nil {
-		return err
-	}
-	if err := write(amPath, amAPK); err != nil {
-		return err
-	}
-	return write("libexec/wizkterm/relocate-debs", binary)
+	return write("var/lib/dpkg/diversions", []byte(diversions.String()))
 }
