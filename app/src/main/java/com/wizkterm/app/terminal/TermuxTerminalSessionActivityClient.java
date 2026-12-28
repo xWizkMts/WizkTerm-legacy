@@ -10,7 +10,6 @@ import android.content.pm.PackageManager;
 import android.graphics.Typeface;
 import android.media.AudioAttributes;
 import android.media.SoundPool;
-import android.os.SystemClock;
 import android.text.TextUtils;
 import android.widget.ListView;
 
@@ -36,9 +35,7 @@ import com.wizkterm.terminal.TextStyle;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.InputStream;
-import java.util.Map;
 import java.util.Properties;
-import java.util.WeakHashMap;
 
 /** The {@link TerminalSessionClient} implementation that may require an {@link Activity} for its interface methods. */
 public class TermuxTerminalSessionActivityClient extends TermuxTerminalSessionClientBase {
@@ -46,12 +43,6 @@ public class TermuxTerminalSessionActivityClient extends TermuxTerminalSessionCl
     private final TermuxActivity mActivity;
 
     private static final int MAX_SESSIONS = 8;
-
-    /** Minimum time a session title must stay unchanged before its next change is toasted. */
-    private static final long TITLE_CHANGE_TOAST_MIN_QUIET_MS = 10_000;
-
-    /** Last title change time of each session, used to suppress toasts for animated titles. */
-    private final Map<TerminalSession, Long> mLastTitleChangeTimes = new WeakHashMap<>();
 
     private SoundPool mBellSoundPool;
 
@@ -134,31 +125,7 @@ public class TermuxTerminalSessionActivityClient extends TermuxTerminalSessionCl
     public void onTitleChanged(@NonNull TerminalSession updatedSession) {
         if (!mActivity.isVisible()) return;
 
-        long now = SystemClock.uptimeMillis();
-        Long lastTitleChangeTime = mLastTitleChangeTimes.put(updatedSession, now);
-
-        if (updatedSession != mActivity.getCurrentSession()) {
-            // Only show toast for other sessions than the current one, since the user
-            // probably consciously caused the title change to change in the current session
-            // and don't want an annoying toast for that.
-            maybeShowTitleChangeToast(updatedSession, now, lastTitleChangeTime);
-        }
-
         termuxSessionListNotifyUpdated();
-    }
-
-    /**
-     * Shows a toast for a background session title change, but only when the title had been
-     * stable for a while. Programs that animate their title (for example a loading spinner)
-     * change it continuously, and toasting every change would cover the terminal.
-     */
-    private void maybeShowTitleChangeToast(@NonNull TerminalSession session, long now, @Nullable Long lastTitleChangeTime) {
-        if (mActivity.getProperties().areTerminalSessionChangeToastsDisabled()) return;
-
-        if (lastTitleChangeTime != null && now - lastTitleChangeTime < TITLE_CHANGE_TOAST_MIN_QUIET_MS) return;
-
-        String toastTitle = toToastTitle(session);
-        if (toastTitle != null) mActivity.showToast(toastTitle, true);
     }
 
     @Override
@@ -299,7 +266,7 @@ public class TermuxTerminalSessionActivityClient extends TermuxTerminalSessionCl
             try {
                 mBellSoundId = mBellSoundPool.load(mActivity, com.wizkterm.shared.R.raw.bell, 1);
             } catch (Exception e){
-                // Catch java.lang.RuntimeException: Unable to resume activity {com.wizkterm/com.wizkterm.app.TermuxActivity}: android.content.res.Resources$NotFoundException: File res/raw/bell.ogg from drawable resource ID
+                // Catch java.lang.RuntimeException: Unable to resume activity {com.termux/com.wizkterm.app.TermuxActivity}: android.content.res.Resources$NotFoundException: File res/raw/bell.ogg from drawable resource ID
                 Logger.logStackTraceWithMessage(LOG_TAG, "Failed to load bell sound pool", e);
             }
         }
