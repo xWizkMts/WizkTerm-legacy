@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="background_title">Background activity</string>
+    <string name="background_summary">Battery access, notifications and wake locks</string>
+    <string name="background_battery">Allow background activity</string>
+    <string name="background_battery_limited">Battery optimization is on. Tap to request an exemption for long commands. This can use more battery.</string>
+    <string name="background_battery_allowed">Exempt from Android battery optimization. Your phone may also have separate background restrictions.</string>
+    <string name="background_notifications">Terminal notifications</string>
+    <string name="background_notifications_on">Enabled. Manage the wake lock or exit from the terminal notification.</string>
+    <string name="background_notifications_off">Blocked. Enable notifications to access the wake lock and exit buttons.</string>
+    <string name="background_open_failed">Open Android Settings and select Apps → WizkTerm.</string>
+    <string name="background_locks">Keep CPU awake</string>
+    <string name="background_long_warning">Long wake locks can drain your battery while the screen is off. Use this duration?</string>
+    <string name="background_auto">Automatic limit per background command</string>
+    <string name="background_manual">Manual wake lock duration</string>
+    <string name="background_wifi">Keep Wi-Fi active</string>
+    <string name="background_wifi_hint">Request a Wi-Fi lock during manual wake locks and on Android 9 or older during automatic wake locks.</string>
+    <string name="background_limits">Automatic mode covers detected foreground commands and app tasks when you switch apps or turn off the screen. Use the notification for detached jobs. Longer wake locks use more battery. Android may still stop a process.</string>
+    <string name="background_manual_active">Manual lock</string>
+    <string name="background_auto_active">Auto lock</string>
+    <string-array name="background_minutes" translatable="false">
+        <item>0</item><item>15</item><item>30</item><item>60</item>
+        <item>120</item><item>240</item><item>480</item><item>720</item><item>1440</item>
+    </string-array>
+    <string-array name="background_auto_entries">
+        <item>Off</item><item>15 minutes</item><item>30 minutes</item><item>1 hour</item>
+        <item>2 hours</item><item>4 hours</item><item>8 hours</item><item>12 hours</item><item>24 hours</item>
+    </string-array>
+    <string-array name="background_manual_entries">
+        <item>Until released</item><item>15 minutes</item><item>30 minutes</item><item>1 hour</item>
+        <item>2 hours</item><item>4 hours</item><item>8 hours</item><item>12 hours</item><item>24 hours</item>
+    </string-array>
+</resources>

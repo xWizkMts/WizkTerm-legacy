@@ -57,6 +57,16 @@
                         android:background="@null"
                         android:contentDescription="@string/action_open_settings"
                         app:tint="?attr/termuxActivityDrawerImageTint" />
+
+                    <Button
+                        android:id="@+id/background_settings_button"
+                        style="?android:attr/borderlessButtonStyle"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/background_title"
+                        android:textAllCaps="false"
+                        android:textColor="?attr/termuxActivityDrawerImageTint" />
                 </LinearLayout>
 
                 <ListView

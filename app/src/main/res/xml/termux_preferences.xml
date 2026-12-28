@@ -7,6 +7,11 @@
         app:persistent="false"/>
 
     <Preference
+        app:title="@string/background_title"
+        app:summary="@string/background_summary"
+        app:fragment="w.wizkterm.app.fragments.settings.termux.BackgroundPreferencesFragment"/>
+
+    <Preference
         app:title="@string/termux_debugging_preferences_title"
         app:summary="@string/termux_debugging_preferences_summary"
         app:fragment="w.wizkterm.app.fragments.settings.termux.DebuggingPreferencesFragment"/>

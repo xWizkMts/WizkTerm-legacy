@@ -55,6 +55,33 @@ hoặc có liên kết bất thường, app báo đường dẫn và dừng sử
 vẫn mở. Không có bước cài lại `usr`, tải gói, đổi nguồn APT hoặc ghi lại
 cơ sở dữ liệu dpkg. Kết quả này chỉ phản ánh các tệp hỗ trợ của WizkTerm.
 
+## Chạy nền
+
+Mở ngăn danh sách phiên và chọn **Chạy nền** (Background activity). Bạn
+cũng có thể vào **Settings → WizkTerm → Chạy nền**. Chọn **Cho phép chạy
+nền** để mở tùy chọn pin của Android. Mục **Thông báo terminal** giúp
+mở lại thông báo nếu nút điều khiển phiên đang bị ẩn. Sau khi quay lại,
+WizkTerm đọc lại trạng thái do Android cung cấp.
+
+- **Tự động** giữ CPU cho lệnh đang điều khiển terminal và tác vụ nền do
+  WizkTerm quản lý khi chuyển ứng dụng hoặc tắt màn hình. Mặc định là 60
+  phút tính từ lần đầu phát hiện lệnh đó chạy nền. Bật lại màn hình không
+  đặt lại thời hạn của cùng một lệnh. Bạn có thể tắt hoặc chọn từ 15 phút
+  đến 24 giờ. Khi lệnh kết thúc, khóa tự động được nhả sau vài giây.
+- **Thủ công** dùng nút trên thông báo hoặc lệnh `termux-wake-lock`.
+  Dùng cho lệnh chạy tách khỏi terminal, shell không hỗ trợ điều khiển tác vụ
+  hoặc công việc cần chạy lâu hơn. Mặc định giữ đến khi nhả bằng nút hoặc
+  `termux-wake-unlock`. Có thể chọn thời hạn riêng. Nhả thủ công không tắt
+  khóa tự động của lệnh khác đang chạy.
+- **Wi-Fi** có thể tắt độc lập. Khi bật, ứng dụng yêu cầu khóa Wi-Fi
+  cho chế độ thủ công và cho chế độ tự động trên Android 9 trở xuống.
+
+Khóa CPU không bật sáng màn hình. Hết thời hạn chỉ nhả khóa, không dừng
+lệnh. Một chương trình vẫn điều khiển terminal trong lúc đợi nhập cũng có
+thể được tính là đang chạy. Khóa lâu có thể tốn pin. Việc miễn tối ưu pin
+không khôi phục được phiên nếu [Android](https://developer.android.com/training/monitoring-device-state/doze-standby)
+hoặc hệ thống quản lý pin riêng của máy dừng tiến trình.
+
 ## Dành cho người build
 
 Dùng JDK 17, Android SDK và NDK theo `gradle.properties`, cùng Go 1.22 trở lên

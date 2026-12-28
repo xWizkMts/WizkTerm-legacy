@@ -10,6 +10,7 @@ import androidx.preference.Preference;
 import androidx.preference.PreferenceFragmentCompat;
 
 import w.wizkterm.R;
+import w.wizkterm.app.fragments.settings.termux.BackgroundPreferencesFragment;
 import com.wizkterm.shared.activities.ReportActivity;
 import com.wizkterm.shared.file.FileUtils;
 import com.wizkterm.shared.models.ReportInfo;
@@ -27,6 +28,7 @@ import com.wizkterm.shared.activity.media.AppCompatActivityUtils;
 import com.wizkterm.shared.theme.NightMode;
 
 public class SettingsActivity extends AppCompatActivity {
+    public static final String EXTRA_BACKGROUND = "w.wizkterm.settings.background";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -38,7 +40,8 @@ public class SettingsActivity extends AppCompatActivity {
         if (savedInstanceState == null) {
             getSupportFragmentManager()
                 .beginTransaction()
-                .replace(R.id.settings, new RootPreferencesFragment())
+                .replace(R.id.settings, getIntent().getBooleanExtra(EXTRA_BACKGROUND, false)
+                    ? new BackgroundPreferencesFragment() : new RootPreferencesFragment())
                 .commit();
         }
 

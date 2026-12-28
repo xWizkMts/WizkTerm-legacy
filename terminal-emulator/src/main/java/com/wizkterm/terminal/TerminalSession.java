@@ -274,6 +274,13 @@ public final class TerminalSession extends TerminalOutput {
         return mShellPid != -1;
     }
 
+    /** Interactive shells hand the PTY to a different process group for a foreground job. */
+    public synchronized int getForegroundJobGroup() {
+        if (mShellPid <= 0) return -1;
+        int group = JNI.getForegroundProcessGroup(mTerminalFileDescriptor);
+        return group > 0 && group != mShellPid ? group : -1;
+    }
+
     /** Only valid if not {@link #isRunning()}. */
     public synchronized int getExitStatus() {
         return mShellExitStatus;

@@ -288,6 +288,7 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
         if (mIsInvalidState) return;
 
         mIsVisible = true;
+        if (mTermuxService != null) mTermuxService.setTerminalVisible(true);
 
         if (mTermuxTerminalSessionActivityClient != null)
             mTermuxTerminalSessionActivityClient.onStart();
@@ -331,6 +332,7 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
         if (mIsInvalidState) return;
 
         mIsVisible = false;
+        if (mTermuxService != null) mTermuxService.setTerminalVisible(false);
 
         if (mTermuxTerminalSessionActivityClient != null)
             mTermuxTerminalSessionActivityClient.onStop();
@@ -388,6 +390,7 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
         Logger.logDebug(LOG_TAG, "onServiceConnected");
 
         mTermuxService = ((TermuxService.LocalBinder) service).service;
+        mTermuxService.setTerminalVisible(mIsVisible);
 
         setTermuxSessionsListView();
 
@@ -566,6 +569,9 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
 
 
     private void setSettingsButtonView() {
+        findViewById(R.id.background_settings_button).setOnClickListener(v ->
+            ActivityUtils.startActivity(this, new Intent(this, SettingsActivity.class)
+                .putExtra(SettingsActivity.EXTRA_BACKGROUND, true)));
         ImageButton settingsButton = findViewById(R.id.settings_button);
         settingsButton.setOnClickListener(v -> {
             ActivityUtils.startActivity(this, new Intent(this, SettingsActivity.class));

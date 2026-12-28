@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="background_title">Chạy nền</string>
+    <string name="background_summary">Quyền dùng pin, thông báo và giữ CPU hoạt động</string>
+    <string name="background_battery">Cho phép chạy nền</string>
+    <string name="background_battery_limited">Android đang tối ưu pin. Chạm để xin miễn tối ưu khi chạy lệnh lâu. Máy có thể tốn pin hơn.</string>
+    <string name="background_battery_allowed">Android đã miễn tối ưu pin cho WizkTerm. Một số hãng có thêm tùy chọn giới hạn chạy nền riêng.</string>
+    <string name="background_notifications">Thông báo terminal</string>
+    <string name="background_notifications_on">Đã bật. Bạn có thể giữ CPU hoạt động hoặc thoát từ thông báo terminal.</string>
+    <string name="background_notifications_off">Đang bị chặn. Bật thông báo để dùng nút giữ CPU hoạt động và nút thoát.</string>
+    <string name="background_open_failed">Hãy mở Cài đặt Android và chọn Ứng dụng → WizkTerm.</string>
+    <string name="background_locks">Giữ CPU hoạt động</string>
+    <string name="background_long_warning">Giữ CPU hoạt động lâu có thể làm hao pin khi tắt màn hình. Dùng thời hạn này?</string>
+    <string name="background_auto">Thời gian tự giữ cho mỗi lệnh chạy nền</string>
+    <string name="background_manual">Thời gian giữ khi bật thủ công</string>
+    <string name="background_wifi">Giữ Wi-Fi hoạt động</string>
+    <string name="background_wifi_hint">Áp dụng khi giữ CPU thủ công. Trên Android 9 trở xuống, áp dụng cả ở chế độ tự động.</string>
+    <string name="background_limits">Khi chuyển ứng dụng hoặc tắt màn hình, WizkTerm tự giữ CPU cho lệnh đang điều khiển terminal và tác vụ do ứng dụng quản lý. Với tiến trình đã tách khỏi terminal, hãy bật thủ công từ thông báo. Giữ CPU lâu sẽ tốn pin hơn. Android vẫn có thể dừng tiến trình.</string>
+    <string name="background_manual_active">Giữ thủ công</string>
+    <string name="background_auto_active">Giữ tự động</string>
+    <string name="notification_action_wake_lock">Giữ CPU</string>
+    <string name="notification_action_wake_unlock">Nhả khóa thủ công</string>
+    <string-array name="background_auto_entries">
+        <item>Tắt</item><item>15 phút</item><item>30 phút</item><item>1 giờ</item>
+        <item>2 giờ</item><item>4 giờ</item><item>8 giờ</item><item>12 giờ</item><item>24 giờ</item>
+    </string-array>
+    <string-array name="background_manual_entries">
+        <item>Đến khi tắt thủ công</item><item>15 phút</item><item>30 phút</item><item>1 giờ</item>
+        <item>2 giờ</item><item>4 giờ</item><item>8 giờ</item><item>12 giờ</item><item>24 giờ</item>
+    </string-array>
+</resources>

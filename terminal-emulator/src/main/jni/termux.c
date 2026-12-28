@@ -198,6 +198,13 @@ JNIEXPORT void JNICALL Java_com_wizkterm_terminal_JNI_setPtyUTF8Mode(JNIEnv* TER
     }
 }
 
+JNIEXPORT jint JNICALL Java_com_wizkterm_terminal_JNI_getForegroundProcessGroup(
+        JNIEnv* TERMUX_UNUSED(env), jclass TERMUX_UNUSED(clazz), jint fd)
+{
+    pid_t group = -1;
+    return ioctl(fd, TIOCGPGRP, &group) == 0 ? group : -1;
+}
+
 JNIEXPORT jint JNICALL Java_com_wizkterm_terminal_JNI_waitFor(JNIEnv* TERMUX_UNUSED(env), jclass TERMUX_UNUSED(clazz), jint pid)
 {
     int status;

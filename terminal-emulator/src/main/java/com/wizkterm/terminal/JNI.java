@@ -28,6 +28,9 @@ final class JNI {
     /** Set the window size for a given pty, which allows connected programs to learn how large their screen is. */
     public static native void setPtyWindowSize(int fd, int rows, int cols, int cellWidth, int cellHeight);
 
+    /** The process group currently controlling this PTY, or -1 when unavailable. */
+    static native int getForegroundProcessGroup(int fd);
+
     /**
      * Causes the calling thread to wait for the process associated with the receiver to finish executing.
      *
