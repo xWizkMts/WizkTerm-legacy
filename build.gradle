@@ -15,3 +15,7 @@ allprojects {
         maven { url "https://jitpack.io" }
     }
 }
+
+// Also used by the command-line TermuxAm helper packaged inside the bootstrap.
+ext.wizkTermAppId = "w.wizkterm"
+apply from: "gradle/pinned-download.gradle"

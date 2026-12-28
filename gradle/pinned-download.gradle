@@ -1,0 +1,34 @@
+// Only publish a completed download into the build directory after checking
+// the pinned SHA-256. Reuse a local copy when it still matches.
+ext.downloadPinned = { File target, String url, String sha256 ->
+    def checksum = { File input ->
+        def digest = java.security.MessageDigest.getInstance("SHA-256")
+        input.withInputStream { stream ->
+            byte[] buffer = new byte[65536]
+            int count
+            while ((count = stream.read(buffer)) != -1) {
+                digest.update(buffer, 0, count)
+            }
+        }
+        digest.digest().encodeHex().toString()
+    }
+    if (target.isFile() && checksum(target) == sha256) return
+
+    target.parentFile.mkdirs()
+    def partial = File.createTempFile("download-", ".tmp", target.parentFile)
+    try {
+        logger.lifecycle("Downloading " + url)
+        def connection = new URL(url).openConnection()
+        connection.connectTimeout = 30000
+        connection.readTimeout = 120000
+        connection.inputStream.withCloseable { input ->
+            partial.withOutputStream { output -> output << input }
+        }
+        if (checksum(partial) != sha256) {
+            throw new GradleException("SHA-256 mismatch for " + url)
+        }
+        java.nio.file.Files.move(partial.toPath(), target.toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING)
+    } finally {
+        partial.delete()
+    }
+}

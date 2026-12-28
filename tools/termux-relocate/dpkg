@@ -1,0 +1,39 @@
+#!@PREFIX@/bin/bash
+# The bootstrap diverts the actual package manager to dpkg.distrib. Both APT
+# and direct installs pass here. Preserve the caller's stdin and status fds.
+prefix='@PREFIX@'
+real="$prefix/bin/dpkg.distrib"
+install=false
+recursive=false
+configure=false
+policy=false
+for arg in "$@"; do
+    case "$arg" in
+        --install|--unpack|--record-avail) install=true ;;
+        --recursive) recursive=true ;;
+        --configure) configure=true ;;
+        --*confold*|--*confnew*|--*confdef*|--*confask*) policy=true ;;
+        --) break ;;
+        --*) ;;
+        -?*)
+            [[ "$arg" == *[iA]* ]] && install=true
+            [[ "$arg" == *R* ]] && recursive=true
+            ;;
+    esac
+done
+
+# Avoid a prompt without stdin. Explicit user choices take precedence.
+if "$configure" && ! "$policy" && [[ -n ${DPKG_FRONTEND_LOCKED:-} && ! -t 0 && ! -v DPKG_FORCE ]]; then
+    set -- --force-confdef --force-confold "$@"
+fi
+if ! "$install"; then
+    exec "$real" "$@"
+fi
+
+work=$("$prefix/bin/mktemp" -d "$prefix/tmp/wizkterm-dpkg.XXXXXXXX") || exit 1
+trap '"$prefix/bin/rm" -rf -- "$work"' EXIT
+trap 'exit 130' INT TERM HUP
+"$prefix/libexec/wizkterm/relocate-debs" "$work" "$recursive" "$@" > "$work/args" || exit 1
+mapfile -d '' -t args < "$work/args" || exit 1
+[[ ${#args[@]} -eq $# ]] || exit 1
+"$real" "${args[@]}"

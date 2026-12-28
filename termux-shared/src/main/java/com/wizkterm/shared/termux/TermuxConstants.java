@@ -294,37 +294,11 @@ import java.util.List;
  * it for interacting with termux apps. If changes are made to this file, increment the version number
  * and add an entry in the Changelog section above.
  *
- * WizkTerm uses "w.wizkterm" in {@link #TERMUX_PREFIX_DIR_PATH}.
- * The binaries compiled for termux have {@link #TERMUX_PREFIX_DIR_PATH} hardcoded in them but it
- * can be changed during compilation.
- *
- * The {@link #TERMUX_PACKAGE_NAME} must be the same as the applicationId of termux-app build.gradle
- * since its also used by {@link #TERMUX_FILES_DIR_PATH}.
- * If {@link #TERMUX_PACKAGE_NAME} is changed, then binaries, specially used in bootstrap need to be
- * compiled appropriately. Check https://github.com/termux/termux-packages/wiki/Building-packages
- * for more info.
- *
- * Ideally the only places where changes should be required if changing package name are the following:
- * - The {@link #TERMUX_PACKAGE_NAME} in {@link TermuxConstants}.
- * - The "applicationId" in "build.gradle" of termux-app. This is package name that android and app
- *      stores will use and is also the final package name stored in "AndroidManifest.xml".
- * - The "manifestPlaceholders" values for {@link #TERMUX_PACKAGE_NAME} and *_APP_NAME in
- *      "build.gradle" of termux-app.
- * - The "ENTITY" values for {@link #TERMUX_PACKAGE_NAME} and *_APP_NAME in "strings.xml" of
- *      termux-app and of termux-shared.
- * - The "shortcut.xml" and "*_preferences.xml" files of termux-app since dynamic variables don't
- *      work in it.
- * - Optionally the "package" in "AndroidManifest.xml" if modifying project structure of termux-app.
- *      This is package name for java classes project structure and is prefixed if activity and service
- *      names use dot (.) notation. This is currently not advisable since this will break lot of
- *      stuff, including termux-* packages.
- * - Optionally the *_PATH variables in {@link TermuxConstants} containing the string "termux".
- *
- * Check https://developer.android.com/studio/build/application-id for info on "package" in
- * "AndroidManifest.xml" and "applicationId" in "build.gradle".
- *
- * The {@link #TERMUX_PACKAGE_NAME} must be used in source code of Termux app and its plugins instead
- * of hardcoded "w.wizkterm" paths.
+ * WizkTerm uses "w.wizkterm" in {@link #TERMUX_PREFIX_DIR_PATH}. This must match
+ * wizkTermAppId in the root build.gradle, the Android component names, the resource
+ * entities in both modules, and the shortcuts. The host bootstrap tool and on-device
+ * dpkg wrapper both use tools/termux-relocate to replace the same length com.termux
+ * prefix. Keep references to library classes in their own Java namespaces.
  */
 public final class TermuxConstants {
 

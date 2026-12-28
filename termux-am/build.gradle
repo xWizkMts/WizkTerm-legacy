@@ -1,0 +1,56 @@
+plugins {
+    id "com.android.application"
+}
+
+// TermuxAm is a command-line helper loaded by app_process, never an installed app.
+// Use the same sources and digest as termux-packages/packages/termux-am.
+def amVersion = "0.8.1"
+def archive = file("$buildDir/downloads/TermuxAm-${amVersion}.tar.gz")
+def sources = file("$buildDir/upstream")
+def mainSource = new File(sources, "TermuxAm-${amVersion}/app/src/main")
+def fetch = tasks.register("downloadTermuxAm") {
+    doLast {
+        rootProject.ext.downloadPinned(archive,
+            "https://github.com/termux/TermuxAm/archive/refs/tags/v${amVersion}.tar.gz",
+            "bdfd0c9f1c544a779be0a73393580f75303818775f3396c6b93adc7d5ba6116e")
+    }
+}
+def unpack = tasks.register("extractTermuxAm", Sync) {
+    dependsOn fetch
+    from({ tarTree(resources.gzip(archive)) }) {
+        include "TermuxAm-${amVersion}/app/src/main/java/**", "TermuxAm-${amVersion}/LICENSE"
+    }
+    into sources
+}
+
+android {
+    namespace "com.termux.termuxam"
+    compileSdkVersion project.properties.compileSdkVersion.toInteger()
+
+    defaultConfig {
+        applicationId "com.termux.termuxam"
+        minSdkVersion 21
+        // This helper is loaded by app_process. Match the upstream command-line build.
+        //noinspection ExpiredTargetSdkVersion,OldTargetApi
+        targetSdkVersion 27
+        versionCode 2
+        versionName amVersion
+        buildConfigField "String", "TERMUX_PACKAGE_NAME", "\"${rootProject.ext.wizkTermAppId}\""
+    }
+    buildFeatures {
+        buildConfig true
+    }
+    sourceSets.main.java.srcDir(new File(mainSource, "java"))
+    applicationVariants.all { variant ->
+        variant.outputs.all {
+            outputFileName = "am.apk"
+        }
+    }
+}
+
+dependencies {
+    implementation "androidx.annotation:annotation:1.7.1"
+    implementation "org.lsposed.hiddenapibypass:hiddenapibypass:4.3"
+}
+
+tasks.named("preBuild").configure { dependsOn unpack }
