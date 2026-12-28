@@ -238,10 +238,10 @@ public class TermuxFileUtils {
      * https://unix.stackexchange.com/a/571959
      *
      *
-     * Also note that running `/system/bin/ls -lhd /data/user/0/com.wizkterm` as secondary user will result
-     * in `ls: /data/user/0/com.wizkterm: Permission denied` where `0` is primary user id but running
-     * `/system/bin/ls -lhd /data/user/10/com.wizkterm` will result in
-     * `drwx------ 6 u10_a149 u10_a149 4.0K 2021-xx-xx xx:xx /data/user/10/com.wizkterm` where `10` is
+     * Also note that running `/system/bin/ls -lhd /data/user/0/w.wizkterm` as secondary user will result
+     * in `ls: /data/user/0/w.wizkterm: Permission denied` where `0` is primary user id but running
+     * `/system/bin/ls -lhd /data/user/10/w.wizkterm` will result in
+     * `drwx------ 6 u10_a149 u10_a149 4.0K 2021-xx-xx xx:xx /data/user/10/w.wizkterm` where `10` is
      * secondary user id. So can't stat directory (not contents) of primary user from secondary user
      * but can the other way around. However, this is happening on android 10 avd, but not on android
      * 11 avd.
