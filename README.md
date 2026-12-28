@@ -1,3 +1,12 @@
+# WizkTerm
+
+[Hướng dẫn chuyển dữ liệu, cập nhật gói và build WizkTerm](docs/wizkterm.md)
+
+This ARM64 fork uses the Android ID `w.wizkterm` and upstream Termux packages.
+The original Termux documentation follows below.
+
+---
+
 # Termux application
 
 [![Build status](https://github.com/termux/termux-app/workflows/Build/badge.svg)](https://github.com/termux/termux-app/actions)
